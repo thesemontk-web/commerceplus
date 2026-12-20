@@ -1,0 +1,116 @@
+{% extends "index.html" %}
+{% block content %}
+{% if not_found %}
+<div class="alert-warning">
+  <div class="alert-icon" aria-hidden="true">?</div>
+  <div>
+    <strong>Page Not Found (404):</strong> The address you opened does not exist.
+    Use the sidebar to return to <a href="{{ url_for('page_overview') }}">Overview</a>.
+  </div>
+</div>
+{% elif server_error %}
+<div class="error-banner">
+  <span><strong>Server Error (500):</strong> An unexpected error occurred. Please retry in a moment.</span>
+</div>
+{% endif %}
+
+<section class="chart-card chart-full">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">About CommercePulse</h2>
+      <p class="card-subtitle">Full-stack E-Commerce Analytics Platform built with real SQL Server data</p>
+    </div>
+    <span class="status-pill status-ok">Read-Only Analytics</span>
+  </div>
+  <p class="about-lead">
+    <strong>CommercePulse</strong> transforms e-commerce order records stored in Microsoft SQL Server into an interactive,
+    mobile-friendly analytics dashboard with real-time KPIs, multi-dimensional filters, CSV exports, REST APIs, and
+    embedded Power BI reporting.
+  </p>
+  <div class="info-grid">
+    <div class="info-tile">
+      <h3>Verified Dataset</h3>
+      <p>Connected strictly read-only to <code>project41.dbo.ecommerce</code> containing <strong>15,000 orders</strong>, <strong>2,985 unique customers</strong>, <strong>6 categories</strong>, <strong>36 products</strong>, and <strong>20 cities</strong> (2023–2026).</p>
+    </div>
+    <div class="info-tile">
+      <h3>Data Integrity Guarantee</h3>
+      <p>The application opens SQL Server connections in <code>readonly=True</code> mode and executes only <code>SELECT</code> statements. It never inserts, updates, deletes, or truncates records.</p>
+    </div>
+    <div class="info-tile">
+      <h3>Security by Design</h3>
+      <p>Parameterized SQL queries (<code>?</code> placeholders), strict input validation, formula-safe CSV exports, HTTP security headers, environment-variable secrets, and HTTPS proxy support.</p>
+    </div>
+    <div class="info-tile">
+      <h3>Cloud Hosting Ready</h3>
+      <p>Dockerized with Microsoft <code>ODBC Driver 18 for SQL Server</code> and <strong>Gunicorn</strong> for easy public deployment on <strong>Render</strong> connected to <strong>Azure SQL Database</strong> — never exposing your personal PC.</p>
+    </div>
+  </div>
+</section>
+
+<section class="charts-grid-2">
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Technology Stack</h2>
+        <p class="card-subtitle">End-to-end analytics architecture</p>
+      </div>
+    </div>
+    <div class="tech-list">
+      <div class="tech-row"><strong>Backend</strong><span>Python 3.11 &bull; Flask &bull; Gunicorn</span></div>
+      <div class="tech-row"><strong>Database</strong><span>Microsoft SQL Server / Azure SQL &bull; pyodbc</span></div>
+      <div class="tech-row"><strong>Analytics</strong><span>Pandas &bull; In-memory TTL cache</span></div>
+      <div class="tech-row"><strong>Frontend</strong><span>HTML5 &bull; CSS3 &bull; Vanilla JS &bull; Chart.js</span></div>
+      <div class="tech-row"><strong>BI Reporting</strong><span>Power BI Publish to web + Embedded scaffold</span></div>
+      <div class="tech-row"><strong>Deployment</strong><span>GitHub &bull; Docker &bull; Render (HTTPS)</span></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Public Hosting Architecture</h2>
+        <p class="card-subtitle">Beginner-friendly &amp; safe cloud setup</p>
+      </div>
+    </div>
+    <div class="arch-flow">
+      <div class="arch-step"><span class="arch-num">1</span><div><strong>GitHub Repository</strong><p>Stores application code safely (<code>.env</code> is gitignored).</p></div></div>
+      <div class="arch-step"><span class="arch-num">2</span><div><strong>Render Web Service (HTTPS)</strong><p>Runs Flask + Gunicorn inside Docker with automatic SSL.</p></div></div>
+      <div class="arch-step"><span class="arch-num">3</span><div><strong>Azure SQL Database</strong><p>Encrypted cloud database holding the dataset securely.</p></div></div>
+      <div class="arch-step"><span class="arch-num">4</span><div><strong>Everyone Worldwide</strong><p>Opens your public <code>https://...onrender.com</code> URL on PC or mobile.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">REST API Endpoints</h2>
+      <p class="card-subtitle">All analytics endpoints accept filters: <code>category</code>, <code>product</code>, <code>city</code>, <code>year</code>, <code>start_date</code>, <code>end_date</code>, <code>payment_method</code>, <code>order_status</code></p>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table compact">
+      <thead>
+        <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/health</code></td><td>SQL Server connectivity check &amp; row count</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/filters</code></td><td>Distinct categories, products, cities, years, payment methods, statuses &amp; dates</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/summary</code></td><td>Combined KPI summary (Revenue, Profit, Margin, Sales, Orders, Customers, AOV)</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/revenue</code></td><td>Total realized revenue, realization rate &amp; monthly revenue trend</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/profit</code></td><td>Total profit, margin % &amp; monthly profit trend</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/orders</code></td><td>Searchable, sortable, paginated orders (<code>?mode=sql</code> for direct parameterized SQL)</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/orders/export</code></td><td>Download filtered orders as sanitized CSV</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/customers</code></td><td>Unique customers, repeat buyers, avg revenue &amp; top 10 customers</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/city-sales</code></td><td>City-wise revenue, sales, profit, orders &amp; margin</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/category-sales</code></td><td>Category-wise sales, revenue, profit, share &amp; margin</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/monthly-sales</code></td><td>Monthly &amp; yearly sales, revenue, profit &amp; order trends</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/payment-analysis</code></td><td>Payment method &amp; payment status breakdown</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/order-status</code></td><td>Order status distribution &amp; financial impact</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/top-products</code></td><td>Product performance ranking &amp; discount impact tiers</td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/powerbi/config</code></td><td>Non-secret Power BI embed configuration status</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "index.html" %}
+{% block content %}
+<!-- Quick Summary Strip -->
+<section class="kpi-grid-4" aria-label="Profitability Summary">
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Revenue</span>
+      <span class="kpi-icon icon-teal">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+    </div>
+    <div id="prodKpiRevenue" class="kpi-value">—</div>
+    <div class="kpi-foot"><span class="kpi-note">Filtered revenue</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Profit</span>
+      <span class="kpi-icon icon-emerald">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </span>
+    </div>
+    <div id="prodKpiProfit" class="kpi-value">—</div>
+    <div class="kpi-foot"><span class="kpi-note">Net profit earned</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Profit Margin</span>
+      <span class="kpi-icon icon-indigo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      </span>
+    </div>
+    <div id="prodKpiMargin" class="kpi-value">—</div>
+    <div class="kpi-foot"><span class="kpi-note">Profit / Revenue %</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Units Sold</span>
+      <span class="kpi-icon icon-amber">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </span>
+    </div>
+    <div id="prodKpiUnits" class="kpi-value">—</div>
+    <div class="kpi-foot"><span id="prodKpiCount" class="kpi-note">— products</span></div>
+  </article>
+</section>
+
+<section class="charts-grid-2">
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Profit Margin by Category (%)</h2>
+        <p class="card-subtitle">Net profit as a percentage of realized revenue</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="categoryMarginChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Discount Impact Analysis</h2>
+        <p class="card-subtitle">Gross sales volume vs. profit margin across discount tiers</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="discountImpactChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Product Performance (Top 10)</h2>
+      <p class="card-subtitle">Most profitable products in the current selection</p>
+    </div>
+    <div class="segmented" role="group" aria-label="Product metric">
+      <button id="prodMetricProfitBtn" class="seg-btn active" type="button">Profit</button>
+      <button id="prodMetricRevenueBtn" class="seg-btn" type="button">Revenue</button>
+      <button id="prodMetricSalesBtn" class="seg-btn" type="button">Sales</button>
+    </div>
+  </div>
+  <div class="chart-wrap chart-wrap-lg">
+    <canvas id="topProductsChart"></canvas>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Category Financial Summary</h2>
+      <p class="card-subtitle">Comparison of orders, units, sales, revenue, profit, and share</p>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table" id="categorySummaryTable">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th class="num">Orders</th>
+          <th class="num">Units Sold</th>
+          <th class="num">Total Sales</th>
+          <th class="num">Revenue</th>
+          <th class="num">Profit</th>
+          <th class="num">Margin</th>
+          <th class="num">Sales Share</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head card-head-wrap">
+    <div>
+      <h2 class="card-title">All Products Performance Table</h2>
+      <p class="card-subtitle">Search across all matching SKUs</p>
+    </div>
+    <input id="productSearchInput" class="search-input" type="search" placeholder="Search product or category…" />
+  </div>
+  <div class="table-scroll">
+    <table class="data-table compact" id="allProductsTable">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th class="num">Orders</th>
+          <th class="num">Units</th>
+          <th class="num">Sales</th>
+          <th class="num">Revenue</th>
+          <th class="num">Profit</th>
+          <th class="num">Margin</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

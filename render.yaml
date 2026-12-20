@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: commercepulse-analytics
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SQL_SERVER
+        sync: false
+      - key: SQL_PORT
+        value: "1433"
+      - key: SQL_DATABASE
+        sync: false
+      - key: SQL_TABLE
+        value: dbo.ecommerce
+      - key: SQL_DRIVER
+        value: ODBC Driver 18 for SQL Server
+      - key: SQL_TRUSTED_CONNECTION
+        value: "no"
+      - key: SQL_ENCRYPT
+        value: "yes"
+      - key: SQL_TRUST_SERVER_CERTIFICATE
+        value: "no"
+      - key: SQL_USERNAME
+        sync: false
+      - key: SQL_PASSWORD
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: POWERBI_PUBLISH_URL
+        sync: false

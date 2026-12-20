@@ -1,0 +1,196 @@
+{% extends "index.html" %}
+{% block content %}
+<!-- Customer & Orders Mini KPIs -->
+<section class="kpi-grid-4" aria-label="Orders and Customer Summary">
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Orders</span>
+      <span class="kpi-icon icon-amber">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </span>
+    </div>
+    <div id="ordKpiOrders" class="kpi-value">—</div>
+    <div class="kpi-foot"><span id="ordKpiDelivered" class="kpi-note">— delivered</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Unique Customers</span>
+      <span class="kpi-icon icon-sky">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </span>
+    </div>
+    <div id="ordKpiCustomers" class="kpi-value">—</div>
+    <div class="kpi-foot"><span id="ordKpiRepeatRate" class="kpi-note">—% repeat buyers</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Average Order Value</span>
+      <span class="kpi-icon icon-violet">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+      </span>
+    </div>
+    <div id="ordKpiAOV" class="kpi-value">—</div>
+    <div class="kpi-foot"><span class="kpi-note">Gross sales / order</span></div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-header">
+      <span class="kpi-label">Avg Revenue / Customer</span>
+      <span class="kpi-icon icon-teal">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+    </div>
+    <div id="ordKpiRevPerCust" class="kpi-value">—</div>
+    <div class="kpi-foot"><span id="ordKpiOpc" class="kpi-note">— orders/customer</span></div>
+  </article>
+</section>
+
+<section class="charts-grid-2">
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Payment Method Analysis</h2>
+        <p class="card-subtitle">Orders by payment channel</p>
+      </div>
+    </div>
+    <div class="chart-wrap chart-wrap-sm">
+      <canvas id="paymentMethodChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Payment Status Breakdown</h2>
+        <p class="card-subtitle">Paid, pending, refunded, and failed transactions</p>
+      </div>
+    </div>
+    <div class="chart-wrap chart-wrap-sm">
+      <canvas id="paymentStatusChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="charts-grid-2">
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Order Status Financial Impact</h2>
+        <p class="card-subtitle">Orders, sales, revenue, and profit by status</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table" id="orderStatusTable">
+        <thead>
+          <tr>
+            <th>Order Status</th>
+            <th class="num">Orders</th>
+            <th class="num">Share</th>
+            <th class="num">Sales</th>
+            <th class="num">Revenue</th>
+            <th class="num">Profit</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Payment Method Summary</h2>
+        <p class="card-subtitle">Volume and revenue by payment method</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table" id="paymentMethodTable">
+        <thead>
+          <tr>
+            <th>Payment Method</th>
+            <th class="num">Orders</th>
+            <th class="num">Share</th>
+            <th class="num">Sales</th>
+            <th class="num">Revenue</th>
+            <th class="num">Profit</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Top 10 Customers by Revenue</h2>
+      <p class="card-subtitle">Highest-value repeat and single-order customers</p>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table compact" id="topCustomersTable">
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th class="num">Orders</th>
+          <th class="num">Units</th>
+          <th class="num">Total Sales</th>
+          <th class="num">Revenue</th>
+          <th class="num">Profit</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head card-head-wrap">
+    <div>
+      <h2 class="card-title">SQL Server Orders Explorer</h2>
+      <p class="card-subtitle" id="ordersCountText">Showing matching orders</p>
+    </div>
+    <div class="table-tools">
+      <select id="ordersSortSelect" class="compact-select" aria-label="Sort orders">
+        <option value="order_date:desc">Newest First</option>
+        <option value="order_date:asc">Oldest First</option>
+        <option value="sales_amount:desc">Highest Sales</option>
+        <option value="profit:desc">Highest Profit</option>
+        <option value="quantity:desc">Highest Qty</option>
+      </select>
+      <input id="ordersSearchInput" class="search-input" type="search" placeholder="Search order ID, product, city, customer…" />
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table compact" id="ordersTable">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Category</th>
+          <th>City</th>
+          <th class="num">Qty</th>
+          <th class="num">Sales</th>
+          <th class="num">Profit</th>
+          <th>Payment</th>
+          <th>Pay Status</th>
+          <th>Order Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pagination-bar">
+    <span id="paginationInfo" class="pagination-info">Page 1 of 1</span>
+    <div class="pagination-btns">
+      <button id="prevPageBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+      <button id="nextPageBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

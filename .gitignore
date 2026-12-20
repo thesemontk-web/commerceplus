@@ -1,0 +1,25 @@
+# Secrets & local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Local DB backups / exported data
+*.bak
+*.mdf
+*.ldf
+commercepulse_export*.csv
+ecommerce_analytics_export*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,75 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="alert-warning">
+  <div class="alert-icon" aria-hidden="true">!</div>
+  <div>
+    <strong>Public Report Warning (Publish to Web Demo Mode):</strong>
+    Power BI <em>Publish to web</em> makes the embedded report publicly accessible to <strong>anyone on the internet</strong>
+    who has the link. Use this option <strong>only for synthetic / demonstration datasets</strong>.
+    Never publish confidential customer, financial, or personal data using Publish to web.
+    For production business data, use authenticated <strong>Power BI Embedded ("App Owns Data")</strong>.
+  </div>
+</div>
+
+<section class="chart-card chart-full" id="powerbiContainer">
+  <div class="card-head card-head-wrap">
+    <div>
+      <h2 class="card-title">Embedded Power BI Report</h2>
+      <p class="card-subtitle">Loaded securely from the <code>POWERBI_PUBLISH_URL</code> environment variable</p>
+    </div>
+    <span id="powerbiModeBadge" class="status-pill {% if powerbi.publish_to_web.configured %}status-ok{% else %}status-warn{% endif %}">
+      {% if powerbi.publish_to_web.configured %}Publish to Web Active{% else %}Not Configured{% endif %}
+    </span>
+  </div>
+
+  <!-- Live iframe (shown only when valid POWERBI_PUBLISH_URL is configured) -->
+  <div id="powerbiFrameWrap" class="powerbi-frame-wrap {% if not powerbi.publish_to_web.configured %}hidden{% endif %}">
+    <iframe
+      id="powerbiIframe"
+      title="Power BI E-Commerce Analytics Report"
+      src="{% if powerbi.publish_to_web.configured %}{{ powerbi.publish_to_web.url }}{% endif %}"
+      allowfullscreen="true"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+
+  <!-- Setup guide (shown when POWERBI_PUBLISH_URL is blank or invalid) -->
+  <div id="powerbiSetupCard" class="powerbi-setup {% if powerbi.publish_to_web.configured %}hidden{% endif %}">
+    <h3>Connect Your Power BI Report in 3 Simple Steps</h3>
+    <p class="setup-note" id="powerbiInvalidNotice">{{ powerbi.publish_to_web.invalid_reason or '' }}</p>
+    <ol class="setup-steps">
+      <li>Open your demonstration report in <strong>Power BI Service</strong> (<code>https://app.powerbi.com</code>).</li>
+      <li>Select <strong>File &rarr; Embed report &rarr; Publish to web (public)</strong> and copy the generated <code>https://app.powerbi.com/view?...</code> URL.</li>
+      <li>Set the <code>POWERBI_PUBLISH_URL</code> environment variable (in your local <code>.env</code> file for testing, or inside your Render Dashboard &rarr; Environment for your public site), then restart/redeploy.</li>
+    </ol>
+    <pre class="code-box">POWERBI_PUBLISH_URL=https://app.powerbi.com/view?r=YOUR_PUBLISH_CODE</pre>
+    <p class="muted-note">No Power BI URL or credentials are hardcoded anywhere in this repository.</p>
+  </div>
+</section>
+
+<section class="chart-card chart-full">
+  <div class="card-head card-head-wrap">
+    <div>
+      <h2 class="card-title">Future Production Option: Secure Power BI Embedded</h2>
+      <p class="card-subtitle">Recommended for confidential data using Azure AD Service Principal ("App Owns Data")</p>
+    </div>
+    <span id="securePbiBadge" class="status-pill {% if powerbi.secure_embedded.configured %}status-ok{% else %}status-neutral{% endif %}">
+      {% if powerbi.secure_embedded.configured %}Credentials Detected{% else %}Placeholder Ready{% endif %}
+    </span>
+  </div>
+  <p class="secure-note">
+    When upgrading to private production reports, configure the environment variables below on your cloud host.
+    Your Flask backend will exchange these credentials server-side for short-lived Power BI Embed Tokens without
+    exposing secrets to the browser.
+  </p>
+  <div id="secureEnvChecklist" class="env-checklist">
+    {% for key, present in powerbi.secure_embedded.required_env_vars.items() %}
+    <div class="env-item">
+      <code>{{ key }}</code>
+      <span class="badge {% if present %}badge-green{% else %}badge-gray{% endif %}">{% if present %}Set{% else %}Not set{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
